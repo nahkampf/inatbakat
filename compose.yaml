@@ -1,0 +1,30 @@
+services:
+  web:
+    build: ./docker
+    user: "${UID:-1000}:${GID:-1000}"
+    ports: ["127.0.0.1:8090:80"]
+    volumes: [".:/var/www/html"]
+    environment:
+      COMPOSER_HOME: /tmp/composer
+    depends_on:
+      db: { condition: service_healthy }
+
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_DATABASE: inatbakat
+      MARIADB_USER: inatbakat
+      MARIADB_PASSWORD: secret
+      MARIADB_ROOT_PASSWORD: secret
+    volumes: ["db-data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 30
+
+  mail:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:8025:8025"]
+
+volumes:
+  db-data:
