@@ -59,3 +59,9 @@ td input { width: 4.5rem; }
 .error { border-style: solid; }
 .thumb { max-width: 10rem; }
 .card form { display: flex; flex-wrap: wrap; gap: .5rem; }
+/* shop: equal boxes, only the one you open grows */
+.shop { align-items: start; }
+.shop h4 { min-height: 2.3em; }
+.desc.clamp { height: 9.3em; overflow: hidden; }
+.desc.clamp.cut { mask-image: linear-gradient(#000 60%, transparent); }
+button.more { display: block; background: none; color: var(--ink); border: 0; padding: 0; margin-bottom: .75rem; text-transform: none; text-decoration: underline; }
