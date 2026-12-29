@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Models\Product;
 use App\Support\Captcha;
 use App\Support\Content;
 use App\Support\Image;
@@ -53,7 +54,8 @@ class AdminController extends Controller
         return view('admin.index', [
             'type' => $type,
             'def' => $def,
-            'rows' => $def['model']::orderBy($def['order'], in_array($def['order'], ['name', 'slug']) ? 'asc' : 'desc')->orderByDesc('id')->get(),
+            'rows' => $type === 'products' ? Product::shopOrder()
+                : $def['model']::orderBy($def['order'], in_array($def['order'], ['name', 'slug']) ? 'asc' : 'desc')->orderByDesc('id')->get(),
         ]);
     }
 

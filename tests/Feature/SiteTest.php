@@ -38,6 +38,15 @@ class SiteTest extends TestCase
         }
     }
 
+    public function test_shop_position_beats_release_date(): void
+    {
+        Product::create(['name' => 'Newer', 'category' => 'merch', 'released_on' => '2026-01-01']);
+        Product::create(['name' => 'Older', 'category' => 'merch', 'released_on' => '2020-01-01']);
+        Product::create(['name' => 'Pinned', 'category' => 'merch', 'position' => 1]);
+
+        $this->assertSame(['Pinned', 'Newer', 'Older'], Product::shopOrder()->pluck('name')->all());
+    }
+
     public function test_order_request_is_saved_and_mailed_and_captcha_cannot_be_replayed(): void
     {
         Mail::fake();

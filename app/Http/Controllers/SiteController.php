@@ -32,8 +32,7 @@ class SiteController extends Controller
 
     public function shop()
     {
-        $products = Product::with('release')->orderBy('name')->get()
-            ->sortByDesc(fn (Product $p) => $p->date()?->toDateString() ?? '')
+        $products = Product::shopOrder()
             ->groupBy('category');
 
         return view('shop.index', ['products' => $products]);

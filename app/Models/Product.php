@@ -12,6 +12,15 @@ class Product extends Model
 
     protected $casts = ['released_on' => 'date', 'sold_out' => 'boolean'];
 
+    /** Shop order: positioned items first (1, 2, 3 …), the rest newest release first. */
+    public static function shopOrder()
+    {
+        return static::with('release')->orderBy('name')->get()
+            ->sortByDesc(fn (self $p) => $p->date()?->toDateString() ?? '')
+            ->sortBy(fn (self $p) => $p->position ?? PHP_INT_MAX)
+            ->values();
+    }
+
     public function release()
     {
         return $this->belongsTo(Release::class);

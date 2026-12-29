@@ -40,6 +40,7 @@ class Content
                 'name' => ['Name', 'text', 'required|string|max:150'],
                 'category' => ['Category', 'select', 'required|in:'.implode(',', array_keys(Models\Product::CATEGORIES)),
                     fn () => Models\Product::CATEGORIES],
+                'position' => ['Position in its category (1 = first, empty = by release date)', 'number', 'nullable|integer|min:1|max:9999'],
                 'price' => ['Price in SEK (without shipping)', 'number', 'nullable|integer|min:0|max:100000'],
                 'sizes' => ['Sizes, comma separated (e.g. S,M,L)', 'text', 'nullable|string|max:100'],
                 'sold_out' => ['Sold out', 'checkbox', 'nullable'],
